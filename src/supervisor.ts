@@ -28,11 +28,14 @@ export const supervisorAction = async (state: typeof State.State) => {
     console.log('Escolhendo especialista')
 
     if (aiResponse.tool_calls) {
+        console.log(`Supervisor chamou ${aiResponse.tool_calls[0]?.args.next}`)
+
         return {
             nextNode: aiResponse.tool_calls[0]?.args.next
         }
     }
 
+    console.log('Supervisor terminou o chat')
     return {
         nextNode: 'END'
     }

@@ -20,7 +20,7 @@ const graph = new StateGraph(State)
     .addEdge('comms_specialist', 'supervisor')
     .compile()
 
-const result = await graph.invoke({ messages: [new HumanMessage('ola, quando sera meu proximo evento em minha agenda?')] })
+const result = await graph.invoke({ messages: [new HumanMessage('ola, poderia pagar minha conta atual?')] })
 
 console.log(result)
 
