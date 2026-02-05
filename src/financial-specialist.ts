@@ -14,22 +14,42 @@ const payBill = new DynamicStructuredTool({
     }
 })
 
-const financialSpecialistAgent = createAgent({
+const getPaidBills = new DynamicStructuredTool({
+    name: 'get_paid_bills',
+    description: 'Função para buscar contas pagas',
+    schema: {},
+    func: async () => {
+        console.log(`${getPaidBills.name} chamada`)
+
+        return 'Lista de contas pagas recuperada com sucesso!'
+    }
+})
+
+const createBill = new DynamicStructuredTool({
+    name: 'create_bill',
+    description: 'Função para criar conta a pagar',
+    schema: {},
+    func: async () => {
+        console.log(`${createBill.name} chamada`)
+
+        return 'Conta a pagar criada com sucesso!'
+    }
+})
+
+const agent = createAgent({
     model: ai,
-    tools: [payBill],
+    tools: [payBill, getPaidBills, createBill],
     systemPrompt: new SystemMessage("Você é um analista financeiro de um consultório analise a conversa e tome a melhor ação para atender o usuario")
 })
 
 export const financialAction = async (state: typeof State.State) => {
-    console.log('Financial specialist')
-
-    const result = await financialSpecialistAgent.invoke(state)
-    const financialSpecialistResponse = result.messages[result.messages.length - 1]
+    const result = await agent.invoke(state)
+    const response = result.messages[result.messages.length - 1]
 
     return {
         messages: [new HumanMessage({
             name: 'financial_specialist',
-            content: financialSpecialistResponse?.content
+            content: response?.content
         })]
     }
 }
