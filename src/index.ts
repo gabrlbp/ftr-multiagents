@@ -1,5 +1,5 @@
 import { HumanMessage } from '@langchain/core/messages'
-import { StateGraph, START } from '@langchain/langgraph'
+import { StateGraph, START, END } from '@langchain/langgraph'
 import { State } from './state'
 import { supervisorAction } from './supervisor'
 import { financialAction } from './financial-specialist'
@@ -17,12 +17,10 @@ const graph = new StateGraph(State)
     })
     .addEdge('financial_specialist', 'supervisor')
     .addEdge('scheduling_specialist', 'supervisor')
-    .addEdge('comms_specialist', 'supervisor')
+    .addEdge('comms_specialist', END)
     .compile()
 
-const result = await graph.invoke({ messages: [new HumanMessage(`ola,
-    gostaria de agendar um horario?`
-)] })
+const result = await graph.invoke({ messages: [new HumanMessage(`ola,gostaria de saber quais mensagens eu tenho?`)]})
 
 console.log(result)
 
